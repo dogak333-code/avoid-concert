@@ -145,7 +145,9 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
 .pick,#calTitle{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;letter-spacing:0}
 .pick{font-size:1.2em}
 .day b{font-size:1.1em}
-.hero .lead{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-synthesis:none;font-size:1.25em;line-height:1.5;color:var(--ink)}
+.hero .lead{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-synthesis:none;font-weight:400;margin:0}
+.hero-head{width:100vw;margin:0 0 22px calc(50% - 50vw);padding:20px max(5vw,16px);background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.25))}
+.hero-head .hh{max-width:1180px;margin:0 auto}
 .cal .dow.sat,.day.sat b{color:#1f6fd6}.cal .dow.sun,.day.sun b{color:var(--very)}
 .day.big,.day.mid{border:2px solid var(--pur)}
 .day[aria-pressed=true]{background:#6e1a2f;border-color:#6e1a2f;box-shadow:none}
@@ -171,8 +173,10 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
 </div></header>
 
 <section class="band hero" id="forecast"><div class="wrap">
+  <div class="hero-head"><div class="hh">
   <h1>공연이 열리는 날에는 사람이 많아요</h1>
   <p class="lead muted">큰 공연이 있으면 붐벼서 다니기 힘들어요.<br>송파구 거주 어르신께서 덜 붐비는 시간과 역을 미리 아실 수 있도록 알려드려요.</p>
+  </div></div>
   <div class="tool">
     <div class="card" aria-label="공연 달력">
       <div class="cal-head"><button class="nav" id="prevM" aria-label="이전 달">‹</button><h3 id="calTitle"></h3><button class="nav" id="nextM" aria-label="다음 달">›</button></div><p class="pick">날짜를 누르세요</p>
