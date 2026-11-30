@@ -376,18 +376,21 @@ function drawForecast(){
   $("#smsWhen").textContent = `위 혼잡 예보에서 고른 ${M+1}월 ${sel}일 기준 예시 · 공연 전날 오후와 당일 아침 2번 보내드려요`;
   const dateTxt = `${M+1}월 ${sel}일(${DOW[f.w]})`, stName = `${ST[station].n}역`;
   let msg;
+  const head = `📢 [공연 피해가세요] 📢\n`;
   if(f.names.length){
-    msg = `[공연 피해가세요]\n${dateTxt} 오늘은 올림픽공원에 ${f.size==="대형"?"대형 ":""}공연이 있어요!\n\n`
-        + `${stName} 붐비는 시간: ${r.show.length?rng(r.show):"없음"}\n`
-        + (r.very.length ? `(특히 ${rng(r.very)}에는 매우 붐비니 가급적 피해주세요)\n` : "")
-        + `다니기 좋은 시간: ${r.calm.length?rng(r.calm):"-"}`
-        + (altTxt ? `\n\n※ 붐빌 때는 ${altTxt}을 이용해보세요!` : "")
-        + `\n🚌 버스는 올림픽공원역 정류장 대신 방이역·둔촌동역·한성백제박물관 정류장에서 같은 번호(3214·3412·3413 등)를 타세요.`;
+    msg = head + `${dateTxt} 오늘은 올림픽공원에 ${f.size==="대형"?"대형 ":""}공연이 있어요!\n\n`
+        + `⏰ ${stName} 혼잡 시간대 안내\n`
+        + `붐비는 시간: ${r.show.length?rng(r.show):"없음"}\n`
+        + (r.very.length ? `(※ 특히 ${rng(r.very)}에는 매우 붐비니 가급적 피해주세요 ※)\n` : "")
+        + `다니기 좋은 시간: ${r.calm.length?rng(r.calm):"-"}\n\n`
+        + `🚌 대체 교통편 안내\n`
+        + (altTxt ? `지하철: ${altTxt}을 이용해보세요\n` : "")
+        + `버스: 올림픽공원역 정류장 대신 방이역·둔촌동역·한성백제박물관 정류장에서 같은 번호(3214·3412·3413 등)를 타세요`;
   } else {
     const all = [...r.commute, ...r.show].sort((a,b)=>a-b);
-    msg = `[공연 피해가세요]\n${dateTxt}${noData(sel)?"은 기록이 없어 공연 여부를 확인할 수 없어요.":" 오늘은 올림픽공원에 공연이 없어요."}\n\n`
-        + `출퇴근 시간을 기준으로 붐비는 시간을 알려드릴게요.\n`
-        + `${stName} 붐비는 시간: ${all.length?rng(all):"없음"}\n`
+    msg = head + `${dateTxt}${noData(sel)?"은 기록이 없어 공연 여부를 확인할 수 없어요.":" 오늘은 올림픽공원에 공연이 없어요."}\n\n`
+        + `⏰ ${stName} 혼잡 시간대 안내 (출퇴근 시간 기준)\n`
+        + `붐비는 시간: ${all.length?rng(all):"없음"}\n`
         + `다니기 좋은 시간: ${r.calm.length?rng(r.calm):"-"}`;
   }
   $("#bubble").textContent = msg;
