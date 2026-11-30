@@ -57,16 +57,17 @@ button{cursor:pointer}
 .shows{margin:0 0 6px;padding-left:18px;font-size:.88em;color:var(--ink2)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .dow{font-size:.78em;color:var(--ink2);padding:4px 0}
-.cal .dow.sun{color:var(--very)}.cal .dow.sat{color:var(--pur)}
+
 .day{border:1px solid transparent;border-radius:10px;background:var(--soft);min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .day b{font-size:1em}
 .day i{font-style:normal;font-size:.62em;font-weight:700;padding:1px 5px;border-radius:6px}
 .day.big i{background:var(--pur);color:#fff}
 .day.mid i{background:var(--pur-bg);color:var(--pur-d)}
-.day[aria-pressed=true]{border-color:var(--pur);box-shadow:0 0 0 2px var(--pur) inset;background:var(--bg)}
+
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:.8em;color:var(--ink2)}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.legend .l1::before{background:var(--pur)}.legend .l2::before{background:var(--pur-bg);border:1px solid var(--pur)}.legend .l3::before{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);border:1px dashed var(--ink2)}
+.legend .l1::before{background:var(--pur)}.legend .l2::before{background:var(--pur-bg);border:1px solid var(--pur)}.legend .l4::before{background:#6e1a2f}.legend .l2::before{background:transparent;border:2px solid var(--pur)}
+.legend .l3::before{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);border:1px dashed var(--ink2)}
 .day.nod{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 7px);border:1px dashed var(--ink2)}
 .day.nod i{background:transparent;color:var(--ink2)}
 /* forecast */
@@ -140,9 +141,16 @@ footer{padding:22px max(5vw,16px);font-size:.8em;color:var(--ink2)}
 /* 굵은 글씨 = 도현 (도현은 굵기가 하나라 가짜 굵게 처리를 끔. 도현을 못 불러오면 Noto Sans KR 굵게로 보임) */
 h1,h2,h3,.brand,.pick,.day b,.day i,.box p,.tile b,.fact b,.alt b,.brow b,b,strong,.btn,.bigbtn,.tag,.pill,.hr,.eyebrow,.f label,.f legend,.nav,.bnum,.line,.err,.agree label{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:700;font-synthesis:none;letter-spacing:.01em}
 .brand span,.hr small{font-family:"Noto Sans KR",system-ui,sans-serif}
-h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill;letter-spacing:.02em}
-.pick{font-size:1.35em}
-.day b{font-size:1.3em}
+h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-order:stroke fill;letter-spacing:.02em}
+.pick,#calTitle{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+.pick{font-size:1.2em}
+.day b{font-size:1.1em}
+.hero .lead{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-synthesis:none;font-size:1.25em;line-height:1.5;color:var(--ink)}
+.cal .dow.sat,.day.sat b{color:#1f6fd6}.cal .dow.sun,.day.sun b{color:var(--very)}
+.day.big,.day.mid{border:2px solid var(--pur)}
+.day[aria-pressed=true]{background:#6e1a2f;border-color:#6e1a2f;box-shadow:none}
+.day[aria-pressed=true] b{color:#fff}
+.day[aria-pressed=true] i{background:#fff;color:#6e1a2f}
 .alt b{font-size:1.3em}
 .brow b{font-size:1.15em}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
@@ -169,7 +177,7 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:1.2px currentColor;paint
     <div class="card" aria-label="공연 달력">
       <div class="cal-head"><button class="nav" id="prevM" aria-label="이전 달">‹</button><h3 id="calTitle"></h3><button class="nav" id="nextM" aria-label="다음 달">›</button></div><p class="pick">날짜를 누르세요</p>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span class="l1">대형 공연(1만 명 이상)</span><span class="l2">중소형 공연</span><span class="l3">자료 없음</span></div>
+      <div class="legend"><span class="l1">대형 공연(1만 명 이상)</span><span class="l2">공연 있는 날(테두리)</span><span class="l4">선택한 날</span><span class="l3">자료 없음</span></div>
       <p class="note">2025년 실제 공연 일정(한국체육산업개발 공연·관람객 데이터)으로 시연합니다. 실제 서비스에서는 다가오는 공연 일정을 연동합니다.</p>
     </div>
     <div class="card" aria-live="polite">
@@ -317,7 +325,8 @@ function drawCal(){
   h += Array(first).fill('<div></div>').join("");
   for(let d=1; d<=n; d++){
     const s = showOf(d), nd = noData(d), cls = s ? (s[0]==="대형"?"big":"mid") : nd ? "nod" : "";
-    h += `<button class="day ${cls}" data-d="${d}" aria-pressed="${d===sel}" aria-label="${M+1}월 ${d}일${s?" "+s[0]+" 공연":""}"><b>${d}</b>${s?`<i>${s[0]==="대형"?"대형":"공연"}</i>`:nd?"<i>–</i>":""}</button>`;
+    const wd = new Date(Y, M, d).getDay();
+    h += `<button class="day ${cls} ${wd===0?"sun":wd===6?"sat":""}" data-d="${d}" aria-pressed="${d===sel}" aria-label="${M+1}월 ${d}일${s?" "+s[0]+" 공연":""}"><b>${d}</b>${s?`<i>${s[0]==="대형"?"대형":"공연"}</i>`:nd?"<i>–</i>":""}</button>`;
   }
   $("#cal").innerHTML = h;
   $("#calTitle").textContent = `${Y}년 ${M+1}월`;
