@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공연 피해가세요</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 동네 안내문처럼 차분하고 크게 – 어르신이 한눈에 읽는 생활 정보 (주색: 진한 남색)
    IDEA: 일기예보 판 – 날씨 대신 '역 혼잡'을 시간별로 예보한다
@@ -137,6 +137,10 @@ td.nw{white-space:nowrap}
 .src{font-size:.82em;color:var(--ink2)}
 .src li{margin:3px 0}
 footer{padding:22px max(5vw,16px);font-size:.8em;color:var(--ink2)}
+/* 굵은 글씨 = 도현 (도현은 굵기가 하나라 가짜 굵게 처리를 끔. 도현을 못 불러오면 Noto Sans KR 굵게로 보임) */
+h1,h2,h3,.brand,.pick,.day b,.day i,.box p,.tile b,.fact b,.alt b,.brow b,b,strong,.btn,.bigbtn,.tag,.pill,.hr,.eyebrow,.f label,.f legend,.nav,.bnum,.line,.err,.agree label{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:700;font-synthesis:none;letter-spacing:.01em}
+.brand span,.hr small{font-family:"Noto Sans KR",system-ui,sans-serif}
+h1{font-size:clamp(34px,5vw,54px)}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
