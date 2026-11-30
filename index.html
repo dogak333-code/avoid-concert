@@ -140,7 +140,11 @@ footer{padding:22px max(5vw,16px);font-size:.8em;color:var(--ink2)}
 /* 굵은 글씨 = 도현 (도현은 굵기가 하나라 가짜 굵게 처리를 끔. 도현을 못 불러오면 Noto Sans KR 굵게로 보임) */
 h1,h2,h3,.brand,.pick,.day b,.day i,.box p,.tile b,.fact b,.alt b,.brow b,b,strong,.btn,.bigbtn,.tag,.pill,.hr,.eyebrow,.f label,.f legend,.nav,.bnum,.line,.err,.agree label{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:700;font-synthesis:none;letter-spacing:.01em}
 .brand span,.hr small{font-family:"Noto Sans KR",system-ui,sans-serif}
-h1{font-size:clamp(34px,5vw,54px)}
+h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill;letter-spacing:.02em}
+.pick{font-size:1.35em}
+.day b{font-size:1.3em}
+.alt b{font-size:1.3em}
+.brow b{font-size:1.15em}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
