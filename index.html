@@ -86,13 +86,18 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6
 .box h4{margin:0 0 4px;font-size:.88em;color:var(--ink2);font-weight:500}
 .box p{margin:0;font-size:1.18em;font-weight:700;white-space:pre-line;line-height:1.45}
 .box.avoid p{color:var(--very)}.box.go p{color:var(--ok)}
-.alts{margin-top:14px}
+.alts{margin-top:4px}
+.panel{margin:18px 0 8px}
+.panel .ph{font-size:1.25em;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--pur);color:var(--pur-d)}
+.panel .row:first-of-type{margin-top:0}
+.stack{display:grid;gap:22px;align-content:start}
+.panel2 .ph{font-size:1.35em;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--pur);color:var(--pur-d)}
 .alt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}
 .alt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .alt b{display:block}
 .line{display:inline-block;font-size:.72em;font-weight:700;color:#fff;border-radius:999px;padding:1px 7px;margin-right:3px}
 .L3{background:#ef7c1c}.L5{background:#996cac}.L8{background:#e6186c}.L9{background:#bdb092;color:#2a2410}
-.bus{margin-top:18px}.bus .brow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.bus{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}.bus:empty{display:none}.bus .brow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
 .bus .brow b{min-width:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:.82em;border-radius:999px;padding:3px 10px;background:var(--very-bg);color:var(--very)}
 .bnum.on{background:var(--ok);outline:2px solid var(--ok);outline-offset:1px}
 .bnum{display:inline-block;font-size:.8em;font-weight:700;color:#fff;background:#3d5a99;border-radius:6px;padding:1px 7px;margin-right:3px}
@@ -142,6 +147,7 @@ footer{padding:22px max(5vw,16px);font-size:.8em;color:var(--ink2)}
 h1,h2,h3,.brand,.pick,.day b,.day i,.box p,.tile b,.fact b,.alt b,.brow b,b,strong,.btn,.bigbtn,.tag,.pill,.hr,.eyebrow,.f label,.f legend,.nav,.bnum,.line,.err,.agree label{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:700;font-synthesis:none;letter-spacing:.01em}
 .brand span,.hr small{font-family:"Noto Sans KR",system-ui,sans-serif}
 h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-order:stroke fill;letter-spacing:.02em}
+h1 .emo{-webkit-text-stroke:0;font-size:.85em;vertical-align:.05em}
 .pick,#calTitle{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:800;letter-spacing:0}
 .pick{font-size:1.2em}
 .day b{font-size:1.1em}
@@ -160,7 +166,9 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
 .day[aria-pressed=true] b{color:#fff}
 .day[aria-pressed=true] i{background:#fff;color:#6e1a2f}
 .alt b{font-size:1.3em}
-.brow b{font-size:1.15em}
+.brow b{font-size:1.1em}
+.blabel{margin:14px 0 6px}.blabel b{font-size:1.2em}
+.bus .brow b,.bus .chip,.bus .chip b{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700;letter-spacing:0}
 @media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -173,15 +181,15 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#forecast">공연 피해가세요<span>그날 올림픽공원엔 사람이 얼마나 있을까?</span></a>
+  <a class="brand" href="#forecast">공연 피해가세요<span>인근 거주민을 위한 공연 알림 서비스</span></a>
   <nav aria-label="메뉴"><a href="#forecast">혼잡 예보</a><a href="#signup">알림 신청</a><a href="#agency">기관용</a><a href="#about">분석 근거</a></nav>
   <button class="bigbtn" id="bigBtn" aria-pressed="false">글자 크게</button>
 </div></header>
 
 <section class="band hero" id="forecast"><div class="wrap">
   <div class="hero-head"><div class="hh"><div class="hh-in">
-  <h1>공연이 열리는 날에는 사람이 많아요</h1>
-  <p class="lead muted">큰 공연이 있으면 붐벼서 다니기 힘들어요.<br>송파구 거주 어르신께서 덜 붐비는 시간과 역을 미리 아실 수 있도록 알려드려요.</p>
+  <h1><span class="emo" aria-hidden="true">📢</span> 공연이 열리는 날에는 사람이 많아요 <span class="emo" aria-hidden="true">📢</span></h1>
+  <p class="lead muted">큰 공연이 있으면 붐벼서 다니기 힘들어요<br>원하시는 날의 혼잡 시간대와 대체 역을 알려드릴게요</p>
   </div></div></div>
   <div class="tool">
     <div class="card" aria-label="공연 달력">
@@ -190,8 +198,10 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
       <div class="legend"><span class="l1">대형 공연(1만 명 이상)</span><span class="l2">공연 있는 날(테두리)</span><span class="l4">선택한 날</span><span class="l3">자료 없음</span></div>
       <p class="note">2025년 실제 공연 일정(한국체육산업개발 공연·관람객 데이터)으로 시연합니다. 실제 서비스에서는 다가오는 공연 일정을 연동합니다.</p>
     </div>
+    <div class="stack">
     <div class="card" aria-live="polite">
       <div class="fc-title"><h3 id="fcDate"></h3><span class="tag" id="fcShow"></span></div><ul class="shows" id="fcNames"></ul>
+      <section class="panel" aria-labelledby="p1h"><h3 class="ph" id="p1h">⏰ 혼잡 시간대 안내</h3>
       <div class="row"><label for="stSel" class="small">이용하는 역</label><select id="stSel"></select></div>
       <div class="strip" id="strip" role="list" aria-label="시간대별 혼잡 예보"></div>
       <div class="keys"><span class="pill g0">보통</span><span class="pill g1">혼잡</span><span class="pill g2">매우 혼잡</span><span class="muted small">이 역의 1년 중 붐비는 정도 기준</span></div>
@@ -201,9 +211,13 @@ h1{font-size:clamp(40px,6.4vw,68px);-webkit-text-stroke:.5px currentColor;paint-
         <div class="box go"><h4>⭕ 다니기 좋은 시간</h4><p id="go"></p></div>
       </div>
       <p class="note" id="commute"></p>
+      </section>
+      <div class="row"><a class="btn" href="#signup" style="text-decoration:none;display:inline-flex;align-items:center">이 예보를 문자로 받기</a></div>
+    </div>
+    <section class="card panel2" id="p2" aria-labelledby="p2h" aria-live="polite"><h3 class="ph" id="p2h">🧭 대체 교통 안내 <span class="muted" id="p2date" style="font-size:.7em"></span></h3>
       <div class="alts" id="alts"></div>
       <div class="bus" id="bus"></div>
-      <div class="row"><a class="btn" href="#signup" style="text-decoration:none;display:inline-flex;align-items:center">이 예보를 문자로 받기</a></div>
+    </section>
     </div>
   </div>
 </div></section>
@@ -354,8 +368,10 @@ function drawForecast(){
   $("#commute").textContent = (noData(sel) ? "※ 이 날은 연계 데이터에 기록이 없어 공연 여부를 알 수 없습니다. 공연이 없다고 보고 낸 예보입니다. " : "") + (r.commute.length ? `※ ${rng(r.commute)}는 평소 출근 시간 혼잡입니다.` : "");
   const alt = [];
   r.alts.filter(x => x.list.length).forEach(x => { const k = x.list.join("|"), m = alt.find(y => y.k === k); if(m) m.t += `<br>${span(x.a, x.b+1)}`; else alt.push({k, t:span(x.a, x.b+1), list:x.list}); });
-  $("#alts").innerHTML = r.show.length ? `<h3>붐비는 시간에 이용할 만한 역</h3>` + (alt.length ? alt.map(x => `<p class="small muted" style="margin:10px 0 0">${x.t}</p><div class="alt-list">${x.list.map(s => `<div class="alt"><b>${lines(s)} ${esc(ST[s].n)}</b><span class="small muted">엘리베이터 ${ST[s].e}대<br>올림픽공원역에서 <span style="white-space:nowrap">약 ${ST[s].km}km</span></span></div>`).join("")}</div>`).join("") : `<p class="muted">이 시간에는 주변 역도 함께 붐빕니다. 가급적 이동을 미뤄 주세요.</p>`) + `<p class="tip">💡 더 가까운 역이 있다면, 혼잡한 ${esc(ST[station].n)}역 대신 그 역을 이용하세요.</p>` : "";
+  $("#alts").innerHTML = r.show.length ? `<h3>🚇 붐비는 시간에 이용할 만한 지하철 역</h3>` + (alt.length ? alt.map(x => `${alt.length > 1 ? `<p class="small muted" style="margin:10px 0 0">${x.t}</p>` : ""}<div class="alt-list">${x.list.map(s => `<div class="alt"><b>${lines(s)} ${esc(ST[s].n)}</b><span class="small muted">엘리베이터 ${ST[s].e}대<br>올림픽공원역에서 <span style="white-space:nowrap">약 ${ST[s].km}km</span></span></div>`).join("")}</div>`).join("") : `<p class="muted">이 시간에는 주변 역도 함께 붐빕니다. 가급적 이동을 미뤄 주세요.</p>`) + `<p class="tip">💡 더 가까운 역이 있다면, 혼잡한 ${esc(ST[station].n)}역 대신 그 역을 이용하세요.</p>` : "";
   drawBus(f.names.length > 0);
+  $("#p2date").textContent = `${M+1}월 ${sel}일 (${DOW[f.w]})`;
+  $("#p2").style.display = ($("#alts").innerHTML.trim() || $("#bus").innerHTML.trim()) ? "" : "none";
   const altTxt = alt.length ? alt[0].list.slice(0,2).map(s => `${ST[s].n}역(엘리베이터 ${ST[s].e}대)`).join(", ") : "";
   $("#smsWhen").textContent = `위 혼잡 예보에서 고른 ${M+1}월 ${sel}일 기준 예시 · 공연 전날 오후와 당일 아침 2번 보내드려요`;
   const dateTxt = `${M+1}월 ${sel}일(${DOW[f.w]})`, stName = `${ST[station].n}역`;
@@ -385,13 +401,13 @@ function drawBus(on){
   const list = quiet.filter(b => !busRoute || b.r.includes(busRoute)).sort((a,b) => b.v - a.v);
   const num = x => `<span class="bnum${x===busRoute?" on":""}">${esc(x)}</span>`;
   $("#bus").innerHTML = `<h3>🚌 버스로 다니신다면</h3>
-    <p class="small" style="margin:6px 0">공연 날 <b>올림픽공원역 정류장</b>은 평소보다 하루 이용객이 7~10% 많아요. 공원 바로 앞 정류장도 조금 붐벼요.</p>
-    <p class="small" style="margin:8px 0 4px"><b>붐비는 정류장</b> · 공연 날 하루 이용객 증가</p><div class="chips">${busy.map(b => `<span class="chip">${esc(b.n)} <b>+${inc(b)}%</b></span>`).join("")}</div>
+    <p class="small" style="margin:6px 0">공연 날 <b>올림픽공원역 정류장</b>은 평소보다 하루 이용객이 7~10% 많아요.<br>공원 바로 앞 정류장도 조금 붐벼요.</p>
+    <p class="blabel"><b>붐비는 정류장</b> <span class="muted small">· 공연 날 하루 이용객 증가</span></p><div class="chips">${busy.map(b => `<span class="chip">${esc(b.n)} <b>+${inc(b)}%</b></span>`).join("")}</div>
     <div class="row" style="margin:12px 0 6px"><label for="busSel" class="small">자주 타는 버스</label>
       <select id="busSel"><option value="">전체 보기</option>${routes.map(r => `<option value="${esc(r)}"${r===busRoute?" selected":""}>${esc(r)}번</option>`).join("")}</select></div>
-    <p class="small" style="margin:4px 0 6px"><b>덜 붐비는 정류장</b>${busRoute?` · ${esc(busRoute)}번이 서는 곳`:""}</p>
+    <p class="blabel"><b>덜 붐비는 정류장</b>${busRoute?` <span class="muted small">· ${esc(busRoute)}번이 서는 곳</span>`:""}</p>
     ${list.length ? list.map(b => `<div class="brow"><b>${esc(b.n)}</b><span>${b.r.map(num).join("")}</span></div>`).join("") : `<p class="muted small">이 번호가 서는 덜 붐비는 정류장이 없어요.</p>`}
-    <p class="note">버스 승하차는 하루 단위 자료만 있어, 붐비는 시간은 위 지하철 예보를 참고하세요. 붐빔 정도는 2025년 공연 날과 평소의 하루 이용객 차이예요.</p>`;
+    <p class="note">버스 승하차는 하루 단위 자료만 있어, 붐비는 시간은 위 지하철 예보를 참고하세요.<br>붐빔 정도는 2025년 공연 날과 평소의 하루 이용객 차이예요.</p>`;
   $("#busSel").addEventListener("change", e => { busRoute = e.target.value; drawBus(true); });
 }
 
